@@ -39,3 +39,10 @@ class TestSerializeRecursion:
         root = make_recursive_list_dict(128, "level", "next")
         with pytest.raises(orjson.JSONEncodeError):
             orjson.dumps(root)
+
+    def test_dumps_recursion_limit_tuple(self):
+        root = (1,)
+        for _ in range(10000):
+            root = (root,)
+        with pytest.raises(orjson.JSONEncodeError):
+            orjson.dumps(root)
